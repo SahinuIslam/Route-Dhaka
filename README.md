@@ -1,4 +1,4 @@
-# Dhaka Bus Network as a Graph — CSE173 project
+# Dhaka Bus Network as a Graph â€” CSE173 project
 
 This folder is the complete project from the plan: data, Python code, tests,
 figures, a desktop app, a demo notebook and the proofs. This README is the step-by-step guide.
@@ -18,44 +18,44 @@ python app.py                     # open the desktop app
 
 ---
 
-## Step 0 — What is in the folder
+## Step 0 â€” What is in the folder
 
 ```
 dhaka-bus-graph/
-├── run_all.py               one command that runs everything
-├── app.py                   opens the desktop app (GUI)
-├── requirements.txt         the libraries to install
-├── data/
-│   ├── sample/              11-stop teaching network (check it by hand)
-│   │   ├── raw/             stops.csv, routes.csv, route_stops_raw.csv
-│   │   └── pairs.csv        stop pairs to find shortest paths for
-│   └── dhaka/               Dhaka core network (101 stops, 18 routes)
-│       ├── raw/             same three files + road_km.csv (optional)
-│       ├── pairs.csv
-│       └── SOURCES.md       where the data comes from — read it
-├── src/
-│   ├── geo.py               haversine distance
-│   ├── data_prep.py         cleaning + validation rules (Ch 1 propositions)
-│   ├── graph_build.py       builds G = (V, E, w, L), edges.csv, route graph
-│   ├── algorithms.py        BFS, components, DFS, cut points, Dijkstra, Kruskal, Prim
-│   ├── relations_logic.py   adjacency matrix, Warshall, equivalence classes, ∀∃ check
-│   ├── analysis.py          runs every analysis, writes summary.md and tables
-│   ├── visualize.py         figures (Matplotlib) and the map (Folium)
-│   ├── fetch_osm.py         optional: try OpenStreetMap data
-│   └── gui/                 the desktop app
-│       ├── app.py           main window: sidebar, pages, light/dark
-│       ├── model.py         the app's logic (no GUI code, so it is tested)
-│       ├── mapview.py       interactive map: zoom, drag, hover, click
-│       ├── pages.py         Overview, Route finder, Weak points, Data check
-│       ├── steppers.py      Kruskal and Dijkstra step by step
-│       └── theme.py         colours, fonts, tables, cards
-├── tests/                   pytest cross-checks against NetworkX + app logic
-├── notebooks/demo.ipynb     the notebook to present from
-├── report/
-│   ├── proofs.md            the hand proofs, ready for the report
-│   └── app_screenshots/     pictures of the app for the report and slides
-├── results/                 created by run_all.py (already filled in once)
-└── .vscode/                 run buttons and test settings for VS Code
+ run_all.py               one command that runs everything
+ app.py                   opens the desktop app (GUI)
+ requirements.txt         the libraries to install
+ data/
+ sample/              11-stop teaching network (check it by hand)
+raw/             stops.csv, routes.csv, route_stops_raw.csv
+ pairs.csv        stop pairs to find shortest paths for
+ dhaka/               Dhaka core network (101 stops, 18 routes)
+ raw/             same three files + road_km.csv (optional)
+ pairs.csv
+ SOURCES.md       where the data comes from â€” read it
+â”œâ”€â”€ src/
+â”‚   â”œâ”€â”€ geo.py               haversine distance
+â”‚   â”œâ”€â”€ data_prep.py         cleaning + validation rules (Ch 1 propositions)
+â”‚   â”œâ”€â”€ graph_build.py       builds G = (V, E, w, L), edges.csv, route graph
+â”‚   â”œâ”€â”€ algorithms.py        BFS, components, DFS, cut points, Dijkstra, Kruskal, Prim
+â”‚   â”œâ”€â”€ relations_logic.py   adjacency matrix, Warshall, equivalence classes, âˆ€âˆƒ check
+â”‚   â”œâ”€â”€ analysis.py          runs every analysis, writes summary.md and tables
+â”‚   â”œâ”€â”€ visualize.py         figures (Matplotlib) and the map (Folium)
+â”‚   â”œâ”€â”€ fetch_osm.py         optional: try OpenStreetMap data
+â”‚   â””â”€â”€ gui/                 the desktop app
+â”‚       â”œâ”€â”€ app.py           main window: sidebar, pages, light/dark
+â”‚       â”œâ”€â”€ model.py         the app's logic (no GUI code, so it is tested)
+â”‚       â”œâ”€â”€ mapview.py       interactive map: zoom, drag, hover, click
+â”‚       â”œâ”€â”€ pages.py         Overview, Route finder, Weak points, Data check
+â”‚       â”œâ”€â”€ steppers.py      Kruskal and Dijkstra step by step
+â”‚       â””â”€â”€ theme.py         colours, fonts, tables, cards
+â”œâ”€â”€ tests/                   pytest cross-checks against NetworkX + app logic
+â”œâ”€â”€ notebooks/demo.ipynb     the notebook to present from
+â”œâ”€â”€ report/
+â”‚   â”œâ”€â”€ proofs.md            the hand proofs, ready for the report
+â”‚   â””â”€â”€ app_screenshots/     pictures of the app for the report and slides
+â”œâ”€â”€ results/                 created by run_all.py (already filled in once)
+â””â”€â”€ .vscode/                 run buttons and test settings for VS Code
 ```
 
 One change from the plan's layout: there are two data sets (`sample` and
@@ -64,7 +64,7 @@ folders and `results/` are generated by the code; you never edit them by hand.
 
 ---
 
-## Step 1 — Install the tools
+## Step 1 â€” Install the tools
 
 1. **Python 3.10 or newer** from python.org. On Windows, tick **"Add python.exe
    to PATH"** on the first screen of the installer.
@@ -78,11 +78,11 @@ interpreter picker; the Jupyter extension runs the demo notebook inside VS Code.
 
 ---
 
-## Step 2 — Open the folder and make a virtual environment
+## Step 2 â€” Open the folder and make a virtual environment
 
-1. Unzip the project. In VS Code: **File → Open Folder…** and pick
+1. Unzip the project. In VS Code: **File â†’ Open Folderâ€¦** and pick
    `dhaka-bus-graph` (the folder that contains `run_all.py`).
-2. Open a terminal inside VS Code: **Terminal → New Terminal**.
+2. Open a terminal inside VS Code: **Terminal â†’ New Terminal**.
 3. Create and activate a virtual environment:
 
    | | Windows (PowerShell) | macOS / Linux |
@@ -91,7 +91,7 @@ interpreter picker; the Jupyter extension runs the demo notebook inside VS Code.
    | activate | `.venv\Scripts\activate` | `source .venv/bin/activate` |
 
    The prompt now starts with `(.venv)`.
-4. Tell VS Code to use it: press **Ctrl+Shift+P → "Python: Select Interpreter"**
+4. Tell VS Code to use it: press **Ctrl+Shift+P â†’ "Python: Select Interpreter"**
    and choose the one that shows `.venv`.
 
 If PowerShell says *running scripts is disabled*, run this once and try again:
@@ -103,7 +103,7 @@ exactly from `requirements.txt`.
 
 ---
 
-## Step 3 — Install the libraries
+## Step 3 â€” Install the libraries
 
 ```bash
 pip install -r requirements.txt
@@ -125,22 +125,22 @@ algorithms, so BFS, Dijkstra, Kruskal and Prim are written by hand in
 
 ---
 
-## Step 4 — Run the tests first
+## Step 4 â€” Run the tests first
 
 ```bash
 pytest
 ```
 
 You should see `91 passed`. In VS Code you can also open the **Testing** panel
-(the flask icon) and click ▶.
+(the flask icon) and click â–¶.
 
 What the tests check (`tests/`):
 
 - On the sample, on Dhaka, and on 6 random graphs (some disconnected): our
   components, BFS hop counts, Dijkstra distances, cut vertices, bridges, MST
   weight and Warshall closure all equal NetworkX's answers.
-- Known answers on the sample (for example: Technical → Sadarghat needs exactly
-  2 bus changes, T2 → T1 → T3).
+- Known answers on the sample (for example: Technical â†’ Sadarghat needs exactly
+  2 bus changes, T2 â†’ T1 â†’ T3).
 - Every validation rule catches the mistake it is meant to catch (a one-stop
   route, a stop twice in a row, a stop outside Dhaka, an unknown name, an alias
   used for two stops).
@@ -154,7 +154,7 @@ tests before every analysis is the habit that makes your results defensible.
 
 ---
 
-## Step 5 — Run the 11-stop sample and check it by hand
+## Step 5 â€” Run the 11-stop sample and check it by hand
 
 ```bash
 python run_all.py --data sample
@@ -170,21 +170,21 @@ preview).
 
 Three made-up routes over 11 real stop names:
 
-- **T1** (limited stop): Mirpur 1 → Mirpur 10 → Agargaon → Farmgate → Karwan Bazar → Shahbag
-- **T2**: Mirpur 1 → Technical → Shyamoli → Asad Gate → Farmgate → Karwan Bazar
-- **T3**: Shahbag → Gulistan → Sadarghat
+- **T1** (limited stop): Mirpur 1 â†’ Mirpur 10 â†’ Agargaon â†’ Farmgate â†’ Karwan Bazar â†’ Shahbag
+- **T2**: Mirpur 1 â†’ Technical â†’ Shyamoli â†’ Asad Gate â†’ Farmgate â†’ Karwan Bazar
+- **T3**: Shahbag â†’ Gulistan â†’ Sadarghat
 
 It was designed so that every idea in the project shows up once:
 
 | Result you should get | What it demonstrates |
 |---|---|
-| 11 vertices, 11 edges; sum of degrees 22 = 2·11 | handshaking theorem as a data check |
-| Farmgate–Karwan Bazar is used by T1 and T2 but stored once | merging parallel routes |
+| 11 vertices, 11 edges; sum of degrees 22 = 2Â·11 | handshaking theorem as a data check |
+| Farmgateâ€“Karwan Bazar is used by T1 and T2 but stored once | merging parallel routes |
 | 1 component; Warshall closure is an equivalence relation | Chapters 9 and 10 linked |
 | Cut vertices: Farmgate, Karwan Bazar, Shahbag, Gulistan; 4 bridges | resilience |
-| Mirpur 1 → Farmgate: fewest stops = 3 hops, 7.69 km; shortest = 4 hops, 6.76 km | hops ≠ distance |
-| Technical → Sadarghat: 2 bus changes (T2 → T1 → T3) | the route graph |
-| MST = 10 edges, 17.66 km of 21.06 km; Mirpur 10–Agargaon (3.40 km) left out | Kruskal, cycle property |
+| Mirpur 1 â†’ Farmgate: fewest stops = 3 hops, 7.69 km; shortest = 4 hops, 6.76 km | hops â‰  distance |
+| Technical â†’ Sadarghat: 2 bus changes (T2 â†’ T1 â†’ T3) | the route graph |
+| MST = 10 edges, 17.66 km of 21.06 km; Mirpur 10â€“Agargaon (3.40 km) left out | Kruskal, cycle property |
 
 ### Hand checks to put in your report
 
@@ -195,7 +195,7 @@ It was designed so that every idea in the project shows up once:
    (also in `results/sample/dijkstra_trace.csv`).
 3. **Kruskal by hand.** Sort the 11 edges by weight and add them one by one.
    Compare with "Kruskal step by step" (`kruskal_trace.csv`): only the 11th edge,
-   Mirpur 10–Agargaon, is skipped because it would close the cycle.
+   Mirpur 10â€“Agargaon, is skipped because it would close the cycle.
 4. **Cut vertices by hand.** Delete Farmgate from the drawing: the stops Karwan
    Bazar, Shahbag, Gulistan and Sadarghat are cut off.
 
@@ -204,16 +204,16 @@ can be traced by hand; the same bug in 100 stops cannot.
 
 ---
 
-## Step 6 — How the code works, file by file
+## Step 6 â€” How the code works, file by file
 
 Read the files in this order. Every function has a docstring that explains it.
 
-### 6.1 `src/data_prep.py` — cleaning and validation (Ch 1, Ch 2)
+### 6.1 `src/data_prep.py` â€” cleaning and validation (Ch 1, Ch 2)
 
 - **`normalise()`** trims spaces and ignores case, so `"  Farm  gate "` and
   `"Farmgate"` compare equal.
 - **`build_alias_map()`** maps every spelling (official name + `aliases`) to one
-  `stop_id`. If one spelling points to two stops, it stops with an error — the
+  `stop_id`. If one spelling points to two stops, it stops with an error â€” the
   program cannot guess which you meant.
 - **`clean()`** reads `route_stops_raw.csv` (names as you wrote them) and
   produces `processed/route_stops.csv` (stop IDs). Unknown names are listed all
@@ -222,35 +222,35 @@ Read the files in this order. Every function has a docstring that explains it.
 
   | Rule | Proposition | If false |
   |---|---|---|
-  | R1 | ∀ route r: r has ≥ 2 stops | stop |
-  | R2 | ∀ (r, i, s): r ∈ Routes ∧ s ∈ Stops | stop |
-  | R3 | ∀ r, i: sᵢ ≠ sᵢ₊₁ | stop |
-  | R4 | ∀ r, i: d(sᵢ, sᵢ₊₁) ≤ 4 km | stop |
-  | R5 | ∀ s: s inside the Dhaka box | stop |
-  | R6 | ∀ r: seq numbers distinct | stop |
-  | R7 | ∀ given road distance: road_km > 0 ∧ road_km ≥ haversine | stop |
-  | W1 | ∀ r: no stop repeats (loop route) | warning only |
-  | W2 | ∀ s: some route serves s (isolated vertex) | warning only |
+  | R1 | âˆ€ route r: r has â‰¥ 2 stops | stop |
+  | R2 | âˆ€ (r, i, s): r âˆˆ Routes âˆ§ s âˆˆ Stops | stop |
+  | R3 | âˆ€ r, i: sáµ¢ â‰  sáµ¢â‚Šâ‚ | stop |
+  | R4 | âˆ€ r, i: d(sáµ¢, sáµ¢â‚Šâ‚) â‰¤ 4 km | stop |
+  | R5 | âˆ€ s: s inside the Dhaka box | stop |
+  | R6 | âˆ€ r: seq numbers distinct | stop |
+  | R7 | âˆ€ given road distance: road_km > 0 âˆ§ road_km â‰¥ haversine | stop |
+  | W1 | âˆ€ r: no stop repeats (loop route) | warning only |
+  | W2 | âˆ€ s: some route serves s (isolated vertex) | warning only |
 
-  A counterexample is a witness for the negation ∃… ¬(…), which is how the
+  A counterexample is a witness for the negation âˆƒâ€¦ Â¬(â€¦), which is how the
   program proves a rule false.
 
-### 6.2 `src/graph_build.py` — the model (Ch 10.1–10.3, Ch 2)
+### 6.2 `src/graph_build.py` â€” the model (Ch 10.1â€“10.3, Ch 2)
 
 - **Vertices** = stops (every stop, even one no route uses).
 - **Edges** = pairs of consecutive stops on some route, `zip(seq, seq[1:])`.
 - **Weight** w(e) = road distance from `road_km.csv` if you gave one, otherwise
-  the haversine distance (which *underestimates* road distance — say so).
+  the haversine distance (which *underestimates* road distance â€” say so).
 - **Labels** L(e) = the set of routes using the edge. Parallel routes on the same
   pair are merged into one edge, keeping the smallest weight, so the graph stays
   simple (Kruskal and Prim assume a simple graph).
 - Stored as an **adjacency list** `adj[u][v] = km` (a dict of dicts): the graph is
   sparse, so this uses O(V + E) memory and BFS runs in O(V + E).
 - **`handshake_check()`** compares the sum of degrees with 2|E|.
-- **`route_graph()`** builds the second view: vertices are routes, and r₁, r₂ are
-  linked when stops(r₁) ∩ stops(r₂) ≠ ∅ (a set intersection).
+- **`route_graph()`** builds the second view: vertices are routes, and râ‚, râ‚‚ are
+  linked when stops(râ‚) âˆ© stops(râ‚‚) â‰  âˆ… (a set intersection).
 
-### 6.3 `src/algorithms.py` — the algorithms (Ch 10.4, 10.6, 11.4, 11.5, Ch 5)
+### 6.3 `src/algorithms.py` â€” the algorithms (Ch 10.4, 10.6, 11.4, 11.5, Ch 5)
 
 | Function | Idea | Time |
 |---|---|---|
@@ -259,7 +259,7 @@ Read the files in this order. Every function has a docstring that explains it.
 | `dfs_recursive` | recursion: visit u, then recurse on each unvisited neighbour (Ch 5) | O(V + E) |
 | `cut_vertices`, `bridges` | delete each vertex / edge and recount components | O(V(V + E)) |
 | `dijkstra` | heap; move the closest outside stop into S, relax its edges | O((V + E) log V) |
-| `dijkstra_trace` | same, but records each step for your hand trace | — |
+| `dijkstra_trace` | same, but records each step for your hand trace | â€” |
 | `fewest_bus_changes` | BFS on the route graph from all routes at the start stop | small |
 | `kruskal` | sort edges, add unless union-find says it closes a cycle | O(E log E) |
 | `prim` | grow from one stop by the cheapest leaving edge (restarts per component) | O(E log V) |
@@ -267,25 +267,25 @@ Read the files in this order. Every function has a docstring that explains it.
 
 Neighbours are always visited in sorted order, so every run gives the same answer.
 
-### 6.4 `src/relations_logic.py` — relations and logic (Ch 9, Ch 1)
+### 6.4 `src/relations_logic.py` â€” relations and logic (Ch 9, Ch 1)
 
 - `adjacency_matrix()` and `warshall()` compute "can reach" as the
   reflexive-transitive closure of "directly linked".
 - `is_reflexive / is_symmetric / is_transitive` prove the closure is an
   equivalence relation; `equivalence_classes()` returns its classes, which the
   report shows are exactly the BFS components.
-- `connectivity_by_quantifiers()` evaluates ∀u ∀v path(u, v) directly and returns
+- `connectivity_by_quantifiers()` evaluates âˆ€u âˆ€v path(u, v) directly and returns
   a witness pair for the negation if it is false.
 
 ### 6.5 `src/analysis.py` and `src/visualize.py`
 
-`run_analysis()` calls everything above and writes `summary.md` (sections 1–10),
+`run_analysis()` calls everything above and writes `summary.md` (sections 1â€“10),
 the CSV tables and the figures. `visualize.py` draws stops at their real
 coordinates (longitude across, latitude up, corrected aspect ratio).
 
 ---
 
-## Step 7 — The Dhaka data: what it is and how to improve it
+## Step 7 â€” The Dhaka data: what it is and how to improve it
 
 **Read `data/dhaka/SOURCES.md` first.** In short: the 101 stop names are real,
 the coordinates are approximate, and the 18 routes were built along real road
@@ -323,7 +323,7 @@ Edit `data/dhaka/pairs.csv` (`from_stop, to_stop`, names or IDs).
 
 ---
 
-## Step 8 — Run the Dhaka analysis and read the results
+## Step 8 â€” Run the Dhaka analysis and read the results
 
 ```bash
 python run_all.py --data dhaka
@@ -336,20 +336,20 @@ Open `results/dhaka/summary.md`. With the data as delivered you get:
 | 2. Size | 101 stops, 119 links; density 0.024; 58 links shared by several routes | very sparse; corridors are shared heavily |
 | 3. Degrees | max 6 (Gulistan), mean 2.36; 8 end stops | most stops just pass traffic along a corridor |
 | 4. Connectivity | 2 components: 100 stops + Jinjira; witness (Tongi, Jinjira) | the data, not the city, is disconnected |
-| 5. Weak points | 23 cut vertices, 25 bridges; Gulistan cuts off 12 stops | the south-east (Jatrabari, Signboard) hangs on Gulistan–Tikatuli–Saidabad in this data |
-| 6. Paths | e.g. Mirpur 12 → Motijheel: 13 hops / 15.38 km vs 15 hops / 13.42 km | fewest stops ≠ shortest distance |
-| 7. Compactness | average 8.35 hops; diameter 25 hops (Tongi ↔ Signboard); 85% of pairs need ≤ 1 change | the route graph matters more to riders than hop counts |
+| 5. Weak points | 23 cut vertices, 25 bridges; Gulistan cuts off 12 stops | the south-east (Jatrabari, Signboard) hangs on Gulistanâ€“Tikatuliâ€“Saidabad in this data |
+| 6. Paths | e.g. Mirpur 12 â†’ Motijheel: 13 hops / 15.38 km vs 15 hops / 13.42 km | fewest stops â‰  shortest distance |
+| 7. Compactness | average 8.35 hops; diameter 25 hops (Tongi â†” Signboard); 85% of pairs need â‰¤ 1 change | the route graph matters more to riders than hop counts |
 | 8. MST | 99 edges, 90.83 km of 118.43 km (23% redundancy); cycle property holds | backbone, not a route proposal |
 | 10. Cross-check | all "matches" | our algorithms agree with NetworkX |
 
-These numbers will change as you correct the data — that is expected. Always
+These numbers will change as you correct the data â€” that is expected. Always
 quote the numbers from your latest `summary.md`.
 
 ### Files in `results/dhaka/`
 
 | File | Content |
 |---|---|
-| `summary.md` | the full report, sections 1–10 |
+| `summary.md` | the full report, sections 1â€“10 |
 | `degrees.csv` | every stop with degree and number of routes serving it |
 | `components.csv` | which component each stop is in |
 | `cut_vertices.csv`, `bridges.csv` | weak points, with the stops each would cut off |
@@ -358,7 +358,7 @@ quote the numbers from your latest `summary.md`.
 | `dijkstra_trace.csv` | step-by-step Dijkstra from the first pair's start |
 | `cleaning_log.txt` | every spelling the cleaner mapped |
 | `figures/*.png` | network, shortest path, cut points, MST, degree histogram |
-| `map.html` | interactive map — double-click to open in a browser |
+| `map.html` | interactive map â€” double-click to open in a browser |
 
 ### How to talk about the results (for the discussion section)
 
@@ -378,7 +378,7 @@ quote the numbers from your latest `summary.md`.
 
 ---
 
-## Step 9 — Optional: try OpenStreetMap data
+## Step 9 â€” Optional: try OpenStreetMap data
 
 ```bash
 python -m src.fetch_osm
@@ -394,11 +394,11 @@ OSM coverage of Dhaka buses is uncertain and this step could not be tested
 against the live server while preparing the project (it was tested on a
 simulated response). If it returns few routes or rule R4 fails because routes
 have gaps, use the hand-built data and mention in the report that you checked
-OSM. If you use OSM data, credit "© OpenStreetMap contributors".
+OSM. If you use OSM data, credit "Â© OpenStreetMap contributors".
 
 ---
 
-## Step 10 — The desktop app (GUI)
+## Step 10 â€” The desktop app (GUI)
 
 ```bash
 python app.py                 # opens with the Dhaka data
@@ -416,7 +416,7 @@ between pages, and choose Light / Dark / System appearance. The yellow line
 "18 of 18 routes unverified" opens the Data check page.
 
 **Every map works the same way:** scroll to zoom, drag to move, **hover** a stop
-to see its name, links and routes, and use **+ / − / Fit** in the corner. Stop
+to see its name, links and routes, and use **+ / âˆ’ / Fit** in the corner. Stop
 names that would overlap are hidden until you zoom in.
 
 | Page | What you do | What it shows (course link) |
@@ -424,9 +424,9 @@ names that would overlap are hidden until you zoom in.
 | **Overview** | look | Size cards (\|V\|, \|E\|, components, cut vertices, tree length), the network coloured by component with stop size = degree, busiest stops, average and longest trips, how many bus changes stop pairs need |
 | **Route finder** | pick From / To in the boxes (typing filters the list; any spelling in `aliases` works), or **click two stops on the map** | Shortest distance (Dijkstra, blue), fewest stops (BFS, orange dashed) and fewest bus changes (BFS on the route graph) with where to board and get off. **Bus trip** draws each bus in its own colour |
 | **Weak points** | pick a cut vertex in the list, or click **any** stop | What closing that stop does: the stops cut off (red), or, if nothing is cut off, how much longer the average trip gets because of detours. **Show all** returns to the list of cut vertices and bridges |
-| **Spanning tree** | **Next ▶ / ◀ Back / Play**, or the keys **→ ←**, **space**, **Home / End**; click a row to jump | Kruskal's algorithm link by link: the tree so far (green), the link just added (orange), and for a skipped link the cycle it would close (purple) — the cycle property. At the end it compares with Prim |
+| **Spanning tree** | **Next â–¶ / â—€ Back / Play**, or the keys **â†’ â†**, **space**, **Home / End**; click a row to jump | Kruskal's algorithm link by link: the tree so far (green), the link just added (orange), and for a skipped link the cycle it would close (purple) â€” the cycle property. At the end it compares with Prim |
 | **Dijkstra steps** | choose the start stop, then step as above | The set S (blue, final), stops reached but not final (orange), the shortest-path tree, and which distances improved at each step. On the sample every stop shows its distance, so you can compare with your hand trace |
-| **Data check** | **Reload data** after editing CSVs; **Run full analysis** writes everything to `results/` (same as `run_all.py`); open the results folder or `summary.md` | Each validation rule with ✓ / ! / ✗ and its counterexamples, the routes and their confidence, and the spellings the cleaner fixed. If the data has an error, the app opens here and shows it |
+| **Data check** | **Reload data** after editing CSVs; **Run full analysis** writes everything to `results/` (same as `run_all.py`); open the results folder or `summary.md` | Each validation rule with âœ“ / ! / âœ— and its counterexamples, the routes and their confidence, and the spellings the cleaner fixed. If the data has an error, the app opens here and shows it |
 
 **How the app is built (for the report).** `src/gui/model.py` holds all the logic
 and calls the same functions as the command-line pipeline (`data_prep`,
@@ -436,16 +436,16 @@ answers and draw them: Matplotlib draws the maps inside the window, and
 CustomTkinter gives the modern buttons, cards and light/dark modes.
 
 **For the presentation:** open the app on the Dhaka data, show the Overview, find
-a route where the two paths differ (Mirpur 12 → Motijheel), close Gulistan on
+a route where the two paths differ (Mirpur 12 â†’ Motijheel), close Gulistan on
 Weak points, then press Play on Spanning tree. Use **Dark** if the projector
 washes out light colours.
 
 ---
 
-## Step 11 — The demo notebook (alternative for your presentation)
+## Step 11 â€” The demo notebook (alternative for your presentation)
 
 1. Open `notebooks/demo.ipynb` in VS Code.
-2. Top right: **Select Kernel → Python Environments → .venv**.
+2. Top right: **Select Kernel â†’ Python Environments â†’ .venv**.
 3. Click **Run All**.
 
 It walks through the sample (graph, handshake, Warshall matrix, cut vertices,
@@ -455,7 +455,7 @@ so nothing is downloaded or slow in front of the class.
 
 ---
 
-## Step 12 — Writing the report and slides
+## Step 12 â€” Writing the report and slides
 
 Suggested report structure and where each part comes from:
 
@@ -464,11 +464,11 @@ Suggested report structure and where each part comes from:
 | 1. Introduction, real-world problem, scope ("not a trip planner") | the plan, Section 1 |
 | 2. Course connection (CO2, CO3, CO4) | the plan, Section 2; the chapter column in Step 6 above |
 | 3. Model: G = (V, E, w, L), modelling decisions table | the plan, Section 3; `graph_build.py` |
-| 4. Data: sources, cleaning, validation rules, confidence | `SOURCES.md`; summary §1; `cleaning_log.txt` |
+| 4. Data: sources, cleaning, validation rules, confidence | `SOURCES.md`; summary Â§1; `cleaning_log.txt` |
 | 5. Algorithms with complexity and proofs | Step 6 tables; `report/proofs.md` |
 | 6. Sample worked by hand | Step 5; `dijkstra_trace.csv`, `kruskal_trace.csv` |
-| 7. Results on Dhaka | `results/dhaka/summary.md` §2–9; figures |
-| 8. Verification | summary §10 and `pytest` output |
+| 7. Results on Dhaka | `results/dhaka/summary.md` Â§2â€“9; figures |
+| 8. Verification | summary Â§10 and `pytest` output |
 | 9. Discussion and limitations | Step 8 "How to talk about the results"; haversine underestimates; static model; unverified routes |
 | 10. Conclusion | three answers: reachability, best way, cheapest backbone |
 
@@ -489,11 +489,11 @@ your own: Windows **Win+Shift+S**, macOS **Cmd+Shift+4**).
 | PowerShell blocks `activate` | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` |
 | `DATA PROBLEM: ... not in stops.csv` | add the stop, or add the spelling to `aliases` |
 | `DATA PROBLEM: Validation failed: R4` | two consecutive stops are > 4 km apart: a stop is missing in between, or a coordinate is wrong. Raise the limit only if it is genuine: `--max-hop-km 5` |
-| Notebook cannot find a kernel | Select Kernel → .venv; if missing, `pip install ipykernel` in the venv |
+| Notebook cannot find a kernel | Select Kernel â†’ .venv; if missing, `pip install ipykernel` in the venv |
 | Map is blank | `map.html` loads the map library and tiles from the internet; open it while online |
 | App: `Tkinter is missing` | Windows/macOS: reinstall Python from python.org (Tkinter is included). Ubuntu: `sudo apt install python3-tk` |
 | App: `CustomTkinter is not installed` | activate the venv and `pip install -r requirements.txt` |
-| App window too big or text tiny | it sizes itself to the screen; drag the edge to resize. Windows display scaling (Settings → Display → Scale) also applies |
+| App window too big or text tiny | it sizes itself to the screen; drag the edge to resize. Windows display scaling (Settings â†’ Display â†’ Scale) also applies |
 | App shows old data after editing CSVs | press **Reload data** on the Data check page |
-| Bengali names look wrong | save CSVs as UTF-8 (VS Code: bottom bar → encoding → Save with Encoding → UTF-8) |
-rn## Contributorsrnrn- Hasnain Roja � project contributor.
+| Bengali names look wrong | save CSVs as UTF-8 (VS Code: bottom bar â†’ encoding â†’ Save with Encoding â†’ UTF-8) |
+rn## Contributorsrnrn- Hasnain Roja — project contributor.
