@@ -80,7 +80,7 @@ interpreter picker; the Jupyter extension runs the demo notebook inside VS Code.
 
 ## Step 2 - Open the folder and make a virtual environment
 
-1. Unzip the project. In VS Code: **File â†’ Open Folderâ€¦** and pick
+1. Unzip the project. In VS Code:  **File → Open Folder…** and pick
    `dhaka-bus-graph` (the folder that contains `run_all.py`).
 2. Open a terminal inside VS Code: **Terminal â†’ New Terminal**.
 3. Create and activate a virtual environment:
@@ -91,7 +91,7 @@ interpreter picker; the Jupyter extension runs the demo notebook inside VS Code.
    | activate | `.venv\Scripts\activate` | `source .venv/bin/activate` |
 
    The prompt now starts with `(.venv)`.
-4. Tell VS Code to use it: press **Ctrl+Shift+P â†’ "Python: Select Interpreter"**
+4. Tell VS Code to use it: press **Ctrl+Shift+P**, then "Python: Select Interpreter"**
    and choose the one that shows `.venv`.
 
 If PowerShell says *running scripts is disabled*, run this once and try again:
@@ -132,7 +132,7 @@ pytest
 ```
 
 You should see `91 passed`. In VS Code you can also open the **Testing** panel
-(the flask icon) and click â–¶.
+(the flask icon) 
 
 What the tests check (`tests/`):
 
