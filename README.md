@@ -22,40 +22,40 @@ python app.py                     # open the desktop app
 
 ```
 dhaka-bus-graph/
- run_all.py               one command that runs everything
- app.py                   opens the desktop app (GUI)
- requirements.txt         the libraries to install
- data/
- sample/              11-stop teaching network (check it by hand)
-raw/             stops.csv, routes.csv, route_stops_raw.csv
- pairs.csv        stop pairs to find shortest paths for
- dhaka/               Dhaka core network (101 stops, 18 routes)
- raw/             same three files + road_km.csv (optional)
- pairs.csv
- SOURCES.md       where the data comes from read it
- src/
-• src/geo.py haversine distance
- data_prep.py         cleaning + validation rules (Ch 1 propositions)
- graph_build.py       builds G = (V, E, w, L), edges.csv, route graph
- algorithms.py        BFS, components, DFS, cut points, Dijkstra, Kruskal, Prim
- relations_logic.py   adjacency matrix, Warshall, equivalence classes, âˆ€âˆƒ check
- analysis.py          runs every analysis, writes summary.md and tables
- visualize.py         figures (Matplotlib) and the map (Folium)
- fetch_osm.py         optional: try OpenStreetMap data
- gui/                 the desktop app
- app.py           main window: sidebar, pages, light/dark
- model.py         the app's logic (no GUI code, so it is tested)
- mapview.py       interactive map: zoom, drag, hover, click
- pages.py         Overview, Route finder, Weak points, Data check
- steppers.py      Kruskal and Dijkstra step by step
- theme.py         colours, fonts, tables, cards
- tests/                   pytest cross-checks against NetworkX + app logic
- notebooks/demo.ipynb     the notebook to present from
- report/
- proofs.md            the hand proofs, ready for the report
- app_screenshots/     pictures of the app for the report and slides
- results/                 created by run_all.py (already filled in once)
- .vscode/                 run buttons and test settings for VS Code
+├── run_all.py               one command that runs everything
+├── app.py                   opens the desktop app (GUI)
+├── requirements.txt         the libraries to install
+├── data/
+│   ├── sample/              11-stop teaching network (check it by hand)
+│   │   ├── raw/             stops.csv, routes.csv, route_stops_raw.csv
+│   │   └── pairs.csv        stop pairs to find shortest paths for
+│   └── dhaka/               Dhaka core network (101 stops, 18 routes)
+│       ├── raw/             same three files + road_km.csv (optional)
+│       ├── pairs.csv
+│       └── SOURCES.md       where the data comes from — read it
+├── src/
+│   ├── geo.py               haversine distance
+│   ├── data_prep.py         cleaning + validation rules (Ch 1 propositions)
+│   ├── graph_build.py       builds G = (V, E, w, L), edges.csv, route graph
+│   ├── algorithms.py        BFS, components, DFS, cut points, Dijkstra, Kruskal, Prim
+│   ├── relations_logic.py   adjacency matrix, Warshall, equivalence classes, ∀∃ check
+│   ├── analysis.py          runs every analysis, writes summary.md and tables
+│   ├── visualize.py         figures (Matplotlib) and the map (Folium)
+│   ├── fetch_osm.py         optional: try OpenStreetMap data
+│   └── gui/                 the desktop app
+│       ├── app.py           main window: sidebar, pages, light/dark
+│       ├── model.py         the app's logic (no GUI code, so it is tested)
+│       ├── mapview.py       interactive map: zoom, drag, hover, click
+│       ├── pages.py         Overview, Route finder, Weak points, Data check
+│       ├── steppers.py      Kruskal and Dijkstra step by step
+│       └── theme.py         colours, fonts, tables, cards
+├── tests/                   pytest cross-checks against NetworkX + app logic
+├── notebooks/demo.ipynb     the notebook to present from
+├── report/
+│   ├── proofs.md            the hand proofs, ready for the report
+│   └── app_screenshots/     pictures of the app for the report and slides
+├── results/                 created by run_all.py (already filled in once)
+└── .vscode/                 run buttons and test settings for VS Code
 ```
 
 One change from the plan's layout: there are two data sets (`sample` and
