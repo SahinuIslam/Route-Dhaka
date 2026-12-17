@@ -32,30 +32,30 @@ raw/             stops.csv, routes.csv, route_stops_raw.csv
  dhaka/               Dhaka core network (101 stops, 18 routes)
  raw/             same three files + road_km.csv (optional)
  pairs.csv
- SOURCES.md       where the data comes from â€” read it
-â”œâ”€â”€ src/
-â”‚   â”œâ”€â”€ geo.py               haversine distance
-â”‚   â”œâ”€â”€ data_prep.py         cleaning + validation rules (Ch 1 propositions)
-â”‚   â”œâ”€â”€ graph_build.py       builds G = (V, E, w, L), edges.csv, route graph
-â”‚   â”œâ”€â”€ algorithms.py        BFS, components, DFS, cut points, Dijkstra, Kruskal, Prim
-â”‚   â”œâ”€â”€ relations_logic.py   adjacency matrix, Warshall, equivalence classes, âˆ€âˆƒ check
-â”‚   â”œâ”€â”€ analysis.py          runs every analysis, writes summary.md and tables
-â”‚   â”œâ”€â”€ visualize.py         figures (Matplotlib) and the map (Folium)
-â”‚   â”œâ”€â”€ fetch_osm.py         optional: try OpenStreetMap data
-â”‚   â””â”€â”€ gui/                 the desktop app
-â”‚       â”œâ”€â”€ app.py           main window: sidebar, pages, light/dark
-â”‚       â”œâ”€â”€ model.py         the app's logic (no GUI code, so it is tested)
-â”‚       â”œâ”€â”€ mapview.py       interactive map: zoom, drag, hover, click
-â”‚       â”œâ”€â”€ pages.py         Overview, Route finder, Weak points, Data check
-â”‚       â”œâ”€â”€ steppers.py      Kruskal and Dijkstra step by step
-â”‚       â””â”€â”€ theme.py         colours, fonts, tables, cards
-â”œâ”€â”€ tests/                   pytest cross-checks against NetworkX + app logic
-â”œâ”€â”€ notebooks/demo.ipynb     the notebook to present from
-â”œâ”€â”€ report/
-â”‚   â”œâ”€â”€ proofs.md            the hand proofs, ready for the report
-â”‚   â””â”€â”€ app_screenshots/     pictures of the app for the report and slides
-â”œâ”€â”€ results/                 created by run_all.py (already filled in once)
-â””â”€â”€ .vscode/                 run buttons and test settings for VS Code
+ SOURCES.md       where the data comes from read it
+ src/
+• src/geo.py haversine distance
+ data_prep.py         cleaning + validation rules (Ch 1 propositions)
+ graph_build.py       builds G = (V, E, w, L), edges.csv, route graph
+ algorithms.py        BFS, components, DFS, cut points, Dijkstra, Kruskal, Prim
+ relations_logic.py   adjacency matrix, Warshall, equivalence classes, âˆ€âˆƒ check
+ analysis.py          runs every analysis, writes summary.md and tables
+ visualize.py         figures (Matplotlib) and the map (Folium)
+ fetch_osm.py         optional: try OpenStreetMap data
+ gui/                 the desktop app
+ app.py           main window: sidebar, pages, light/dark
+ model.py         the app's logic (no GUI code, so it is tested)
+ mapview.py       interactive map: zoom, drag, hover, click
+ pages.py         Overview, Route finder, Weak points, Data check
+ steppers.py      Kruskal and Dijkstra step by step
+ theme.py         colours, fonts, tables, cards
+ tests/                   pytest cross-checks against NetworkX + app logic
+ notebooks/demo.ipynb     the notebook to present from
+ report/
+ proofs.md            the hand proofs, ready for the report
+ app_screenshots/     pictures of the app for the report and slides
+ results/                 created by run_all.py (already filled in once)
+ .vscode/                 run buttons and test settings for VS Code
 ```
 
 One change from the plan's layout: there are two data sets (`sample` and
@@ -98,7 +98,7 @@ If PowerShell says *running scripts is disabled*, run this once and try again:
 `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
 
 *Why:* a virtual environment keeps this project's libraries separate from
-everything else on your computer, so a classmate can reproduce your setup
+everything else on your computer so that a classmate can reproduce your setup
 exactly from `requirements.txt`.
 
 ---
@@ -206,7 +206,7 @@ can be traced by hand; the same bug in 100 stops cannot.
 
 ## Step 6 â€” How the code works, file by file
 
-Read the files in this order. Every function has a docstring that explains it.
+Read the files in this order. Each function has a docstring that explains what it does.
 
 ### 6.1 `src/data_prep.py` â€” cleaning and validation (Ch 1, Ch 2)
 
