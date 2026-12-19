@@ -141,7 +141,3 @@ and compare the network before and after route consolidation.
 9. "City bus franchise system launched on seven routes," *The Financial Express*, Nov. 1, 2026.
 
 The full list is in the report.
-
-**Use of AI tools.** Anthropic's Claude was used as an assistant for writing and testing
-code, preparing figures and drafting the report and slides. All code was run and every
-reported number was checked against the program output by the team.
