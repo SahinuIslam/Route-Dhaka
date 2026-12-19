@@ -1,13 +1,13 @@
 # Dhaka Bus Network as a Graph
 
-**CSE173 — Discrete Mathematics · Section [Section No.] · Project Group [Group No.]**
+# Dhaka Bus Network as a Graph
+
+**CSE173 — Discrete Mathematics · Section 04 · Project Group 10**
 
 | Member | ID |
 |---|---|
-| [Full Name 1] | [ID 1] |
-| [Full Name 2] | [ID 2] |
-| [Full Name 3] | [ID 3] |
-| [Full Name 4] | [ID 4] |
+| Md. Sahinul Islam Rizve | 2232504042 |
+| Hasnain Ferdousi Roja | 2231355642 |
 
 Every Dhaka bus route is an ordered list of stops. Joining each stop to the next one gives
 a graph, whether or not anyone draws it. This project builds that graph for a 101-stop core
