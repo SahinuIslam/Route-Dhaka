@@ -1,7 +1,5 @@
 # Dhaka Bus Network as a Graph
 
-# Dhaka Bus Network as a Graph
-
 **CSE173 — Discrete Mathematics · Section 04 · Project Group 10**
 
 | Member | ID |
