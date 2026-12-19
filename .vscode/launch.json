@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {"name": "Run everything (analysis + app)", "type": "debugpy", "request": "launch",
+     "program": "${workspaceFolder}/main.py", "console": "integratedTerminal", "cwd": "${workspaceFolder}"},
+    {"name": "Open the app", "type": "debugpy", "request": "launch",
+     "program": "${workspaceFolder}/main.py", "args": ["app"],
+     "console": "integratedTerminal", "cwd": "${workspaceFolder}"},
+    {"name": "Open the app (sample data)", "type": "debugpy", "request": "launch",
+     "program": "${workspaceFolder}/main.py", "args": ["app", "--data", "sample"],
+     "console": "integratedTerminal", "cwd": "${workspaceFolder}"},
+    {"name": "Analyse sample + Dhaka", "type": "debugpy", "request": "launch",
+     "program": "${workspaceFolder}/main.py", "args": ["analyse"],
+     "console": "integratedTerminal", "cwd": "${workspaceFolder}"},
+    {"name": "Run the tests", "type": "debugpy", "request": "launch",
+     "program": "${workspaceFolder}/main.py", "args": ["test"],
+     "console": "integratedTerminal", "cwd": "${workspaceFolder}"}
+  ]
+}

@@ -1,0 +1,10 @@
+# created by running main.py — not stored on GitHub
+results/
+data/osm/
+# Python and editor files
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+~$*
